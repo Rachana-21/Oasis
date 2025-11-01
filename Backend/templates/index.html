@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lake Area Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Lake Area Finder</h1>
+
+        {% if session["user"] %}
+            <form action="/process" method="POST">
+                <label for="lake_name">Enter Lake Name:</label>
+                <input type="text" id="lake_name" name="lake_name" required>
+                <button type="submit">Get Lake Area</button>
+            </form>
+            <p><a href="/logout">Logout</a></p>
+        {% else %}
+            <p><a href="/login">Login</a> | <a href="/signup">Sign Up</a></p>
+        {% endif %}
+    </div>
+</body>
+</html>
